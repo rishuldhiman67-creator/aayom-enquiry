@@ -1,298 +1,988 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#171717">
-  <title>Aayom Kitchens | Design Your Dream Kitchen</title>
-  <meta name="description" content="Tell Aayom Kitchens about your dream kitchen. Share your layout, finishes, hardware and accessory preferences.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root{--ink:#1d1d1b;--muted:#77766f;--gold:#b99a65;--gold-dark:#927346;--cream:#f7f5f0;--line:#e8e4dc;--white:#fff;--green:#47765d;--shadow:0 18px 55px rgba(27,25,20,.08)}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:"DM Sans",sans-serif}
-    button,input,select,textarea{font:inherit}button{cursor:pointer}.topbar{height:4px;background:linear-gradient(90deg,#8b7046,#d5bd91,#8b7046)}
-    .shell{max-width:1160px;margin:auto;padding:24px 22px 70px}.brandbar{display:flex;align-items:center;justify-content:space-between;padding:14px 0 24px}
-    .brand{display:flex;align-items:center}.brand img{display:block;width:min(260px,52vw);height:auto;max-height:76px;object-fit:contain;object-position:left center}.brand small{display:none}
-    .tag{font-size:11px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
-    .hero{min-height:320px;border-radius:18px;overflow:hidden;position:relative;background:#282723 url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1800&q=85") center 55%/cover;display:flex;align-items:flex-end;box-shadow:var(--shadow)}
-    .hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,15,14,.78),rgba(15,15,14,.12)),linear-gradient(0deg,rgba(0,0,0,.28),transparent)}
-    .hero-copy{position:relative;color:white;padding:42px;max-width:650px}.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#e0c99f;font-weight:700}
-    h1,h2,h3,p{margin-top:0}h1{font:600 clamp(34px,5vw,55px)/1.08 "Playfair Display",serif;margin:14px 0}.hero-copy p{color:#eee;max-width:510px;line-height:1.7;margin-bottom:0}
-    .progress-wrap{margin:28px 0 22px}.progress-top{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--muted);margin-bottom:10px}.progress{height:5px;background:#e5e0d6;border-radius:20px;overflow:hidden}.progress>span{display:block;height:100%;width:16.666%;background:var(--gold);transition:width .25s}
-    .layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:22px;align-items:start}.form-card,.side-card{background:var(--white);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
-    .form-card{padding:clamp(20px,4vw,38px);min-height:520px}.side-card{padding:23px;position:sticky;top:18px}.step{display:none}.step.active{display:block;animation:fade .25s ease}@keyframes fade{from{opacity:.3;transform:translateY(5px)}to{opacity:1;transform:none}}
-    .step-kicker{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-dark);font-weight:700}.step h2{font:600 30px "Playfair Display",serif;margin:9px 0}.intro{color:var(--muted);line-height:1.65;font-size:14px;margin-bottom:26px}
-    .fields{display:grid;grid-template-columns:1fr 1fr;gap:17px}.field{display:flex;flex-direction:column;gap:8px}.field.full{grid-column:1/-1}.field label,.group-label{font-size:12px;font-weight:700;color:#444}.required{color:#a34e3e}
-    input,select,textarea{width:100%;border:1px solid #dedbd3;border-radius:9px;padding:13px 14px;background:#fff;color:var(--ink);outline:none;transition:border .2s,box-shadow .2s}
-    input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #b99a651a}textarea{min-height:105px;resize:vertical}
-    .hint{font-size:11px;color:var(--muted);line-height:1.5}.choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-    .choice{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;transition:.2s;cursor:pointer;min-width:0}
-    .choice:hover{transform:translateY(-2px);box-shadow:0 8px 22px #0000000d}.choice.selected{border:2px solid var(--gold);box-shadow:0 0 0 3px #b99a651c}
-    .choice img{display:block;width:100%;height:142px;object-fit:cover;background:#eee}.choice-body{padding:12px 13px}.choice-name{font-weight:700;font-size:13px}.choice-desc{font-size:11px;color:var(--muted);line-height:1.45;margin-top:4px}
-    .tick{position:absolute;right:10px;top:10px;width:23px;height:23px;border-radius:50%;background:#fff;display:grid;place-items:center;color:transparent;border:1px solid #ddd;font-size:13px;font-weight:700}.choice.selected .tick{background:var(--gold);border-color:var(--gold);color:white}
-    .choice input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}.group{margin:24px 0}.group:first-of-type{margin-top:0}.group-head{display:flex;justify-content:space-between;align-items:end;gap:10px;margin-bottom:12px}.group-head strong{font-size:13px}.group-head span{font-size:11px;color:var(--muted)}
-    .choice-grid.compact .choice img{height:112px}.choice-grid.compact .choice-body{padding:10px 11px}
-    .upload{border:1px dashed #cfc8ba;border-radius:12px;padding:22px;text-align:center;background:#fbfaf7}.upload input{border:0;padding:10px;max-width:100%}
-    .file-list{font-size:12px;color:var(--muted);margin-top:8px}.actions{display:flex;justify-content:space-between;gap:12px;margin-top:32px;padding-top:22px;border-top:1px solid var(--line)}
-    .btn{border:0;border-radius:9px;padding:13px 20px;font-weight:700;font-size:13px}.btn-primary{background:var(--ink);color:white}.btn-primary:hover{background:#38362f}.btn-secondary{background:#f2f0eb;color:#4d4a43}.btn:disabled{opacity:.5;cursor:not-allowed}
-    .side-card h3{font:600 20px "Playfair Display",serif;margin-bottom:8px}.side-card p{font-size:12px;line-height:1.65;color:var(--muted)}.side-list{list-style:none;padding:0;margin:18px 0 0}.side-list li{display:flex;gap:10px;font-size:12px;color:#555;margin:13px 0;line-height:1.4}.num{width:23px;height:23px;flex:none;border-radius:50%;background:#f1ece2;color:var(--gold-dark);display:grid;place-items:center;font-size:10px;font-weight:700}
-    .privacy{font-size:10px!important;color:#8b887f!important;margin-top:20px}.summary{background:#faf9f6;border:1px solid var(--line);border-radius:12px;padding:18px}.summary-row{display:grid;grid-template-columns:130px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:12px}.summary-row:last-child{border:0}.summary-row b{color:#777;font-weight:600}.success{display:none;text-align:center;padding:40px 10px}.success.show{display:block}.success-mark{width:62px;height:62px;border-radius:50%;background:#eaf2ec;color:var(--green);display:grid;place-items:center;font-size:28px;margin:0 auto 20px}
-    .success h2{font:600 32px "Playfair Display",serif}.success p{color:var(--muted);line-height:1.7}.ref{font-weight:700;color:var(--gold-dark);letter-spacing:.08em}
-    footer{text-align:center;color:#918d83;font-size:11px;padding:26px 0 0;letter-spacing:.04em}
-    .toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#24231f;color:#fff;padding:12px 18px;border-radius:9px;font-size:12px;transition:.25s;z-index:5}.toast.show{opacity:1;transform:translate(-50%,0)}
-    @media(max-width:820px){.layout{grid-template-columns:1fr}.side-card{position:static;order:-1}.side-card .side-list{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.side-list li{margin:4px 0}.side-card p,.privacy{display:none}.hero{min-height:280px}.hero-copy{padding:28px}}
-    @media(max-width:540px){.shell{padding:14px 13px 45px}.brandbar{padding:12px 2px 18px}.brand img{width:min(220px,55vw);max-height:64px}.tag{font-size:9px}.hero{min-height:250px;border-radius:13px}.hero-copy{padding:23px}.hero-copy p{font-size:13px}.form-card{padding:20px 16px}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.choice-grid{gap:10px}.choice img{height:112px}.choice-grid.compact .choice img{height:92px}.choice-body{padding:10px}.choice-name{font-size:12px}.side-card{padding:16px}.side-card .side-list{grid-template-columns:repeat(2,1fr)}.summary-row{grid-template-columns:105px 1fr}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aayom Kitchens | Design Your Dream Kitchen</title>
+
+<style>
+:root {
+  --red: #a9232b;
+  --dark: #202020;
+  --light: #f7f6f4;
+  --muted: #777;
+  --border: #e5e2df;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--dark);
+  background: var(--light);
+}
+
+header {
+  background: #fff;
+  padding: 18px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--red);
+}
+
+.logo span {
+  display: block;
+  color: #555;
+  font-size: 9px;
+  letter-spacing: 4px;
+  margin-top: 4px;
+}
+
+.header-contact {
+  font-size: 13px;
+  color: #555;
+}
+
+.hero {
+  background: linear-gradient(120deg, #211d1b, #51413b);
+  color: white;
+  padding: 55px 20px;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: clamp(28px, 5vw, 45px);
+  margin: 0 0 14px;
+  letter-spacing: .5px;
+}
+
+.hero p {
+  color: #e3dedb;
+  font-size: 15px;
+  line-height: 1.7;
+  max-width: 620px;
+  margin: auto;
+}
+
+.container {
+  max-width: 850px;
+  margin: -25px auto 50px;
+  padding: 0 16px;
+  position: relative;
+}
+
+.form-card {
+  background: white;
+  border-radius: 15px;
+  padding: 35px;
+  box-shadow: 0 10px 40px #0000000d;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.progress-track {
+  height: 5px;
+  background: #eee;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 35px;
+}
+
+.progress-bar {
+  width: 25%;
+  height: 100%;
+  background: var(--red);
+  transition: width .3s;
+}
+
+.step { display: none; }
+.step.active { display: block; }
+
+.step h2 {
+  font-size: 25px;
+  margin: 0 0 8px;
+}
+
+.step-description {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 28px;
+  line-height: 1.6;
+}
+
+.field {
+  margin-bottom: 20px;
+}
+
+label, .field-title {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 9px;
+}
+
+.required { color: var(--red); }
+
+input, select, textarea {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+  background: #fff;
+  color: var(--dark);
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--red);
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.two-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.option-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.option {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 17px;
+  cursor: pointer;
+  transition: .2s;
+  position: relative;
+  background: white;
+}
+
+.option:hover {
+  border-color: var(--red);
+}
+
+.option.selected {
+  border: 2px solid var(--red);
+  background: #fff8f8;
+}
+
+.option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.option-icon {
+  font-size: 25px;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.option strong {
+  font-size: 14px;
+  display: block;
+}
+
+.option small {
+  color: var(--muted);
+  display: block;
+  margin-top: 5px;
+  line-height: 1.4;
+}
+
+.option.selected strong {
+  color: var(--red);
+}
+
+.navigation {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 30px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+}
+
+.btn {
+  border: none;
+  padding: 14px 25px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.btn-primary {
+  background: var(--red);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #831b22;
+}
+
+.btn-secondary {
+  background: #eee;
+  color: #333;
+}
+
+.btn:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.message {
+  margin-top: 18px;
+  font-size: 13px;
+  color: var(--red);
+}
+
+.success {
+  text-align: center;
+  padding: 40px 10px;
+}
+
+.success-icon {
+  font-size: 55px;
+  color: #27834b;
+}
+
+.success h2 {
+  font-size: 27px;
+}
+
+.success p {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+@media(max-width:600px) {
+  header { padding: 16px 5%; }
+  .header-contact { display: none; }
+  .hero { padding: 45px 18px; }
+  .form-card { padding: 23px 18px; }
+  .two-columns { grid-template-columns: 1fr; gap: 0; }
+  .option-grid { grid-template-columns: 1fr 1fr; gap: 9px; }
+  .option { padding: 13px 10px; }
+  .option strong { font-size: 12px; }
+  .option small { font-size: 11px; }
+  .btn { padding: 13px 18px; }
+}
+</style>
 </head>
+
 <body>
-<div class="topbar"></div>
-<div class="shell">
-  <header class="brandbar">
-    <div class="brand"><img src="aayom-logo.png" alt="Aayom Kitchen | Wardrobe logo"></div>
-    <div class="tag">Customer Enquiry Portal</div>
-  </header>
 
-  <section class="hero">
-    <div class="hero-copy">
-      <div class="eyebrow">Thoughtfully designed. Beautifully lived.</div>
-      <h1>Your dream kitchen<br>starts with an idea.</h1>
-      <p>Share your preferences with us. Our design team will help turn your vision into a kitchen made around the way you live.</p>
+<header>
+  <div class="logo">
+    AAYOM
+    <span>KITCHENS</span>
+  </div>
+  <div class="header-contact">
+    Modular Kitchens · Wardrobes · Interior Solutions
+  </div>
+</header>
+
+<section class="hero">
+  <h1>Let's Design Your Dream Kitchen</h1>
+  <p>
+    Tell us about your space, design preferences and requirements.
+    Our team will connect with you to create a kitchen that fits your lifestyle.
+  </p>
+</section>
+
+<div class="container">
+<div class="form-card">
+
+  <div id="formContent">
+
+    <div class="progress-info">
+      <span id="stepLabel">Step 1 of 4</span>
+      <span id="progressPercent">25% completed</span>
     </div>
-  </section>
 
-  <div class="progress-wrap">
-    <div class="progress-top"><span id="progressLabel">STEP 1 OF 6 · CUSTOMER DETAILS</span><span id="progressPct">17% COMPLETE</span></div>
-    <div class="progress"><span id="progressBar"></span></div>
+    <div class="progress-track">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <form id="enquiryForm">
+
+      <!-- STEP 1: CUSTOMER DETAILS -->
+
+      <section class="step active" data-step="1">
+
+        <h2>Personal Information</h2>
+        <p class="step-description">
+          Let's start with your contact details so our design team can reach you.
+        </p>
+
+        <div class="field">
+          <label>Full Name <span class="required">*</span></label>
+          <input name="name" required placeholder="Enter your full name">
+        </div>
+
+        <div class="two-columns">
+
+          <div class="field">
+            <label>Mobile Number <span class="required">*</span></label>
+            <input
+              name="phone"
+              type="tel"
+              required
+              pattern="[0-9+\-\s]{10,15}"
+              placeholder="Enter mobile number"
+            >
+          </div>
+
+          <div class="field">
+            <label>Email Address</label>
+            <input name="email" type="email" placeholder="Enter email address">
+          </div>
+
+        </div>
+
+        <div class="field">
+          <label>Project Address <span class="required">*</span></label>
+          <textarea name="address" required placeholder="Enter your complete address"></textarea>
+        </div>
+
+        <div class="field">
+          <label>City</label>
+          <input name="city" placeholder="e.g. Mohali, Chandigarh, Zirakpur">
+        </div>
+
+      </section>
+
+
+      <!-- STEP 2: PROJECT AND LAYOUT -->
+
+      <section class="step" data-step="2">
+
+        <h2>Tell Us About Your Project</h2>
+        <p class="step-description">
+          Select your project type and preferred kitchen layout.
+        </p>
+
+        <div class="field">
+          <label>Project Type</label>
+
+          <div class="option-grid">
+
+            <label class="option">
+              <input type="radio" name="projectType" value="Residential">
+              <span class="option-icon">🏠</span>
+              <strong>Residential</strong>
+              <small>Home or apartment</small>
+            </label>
+
+            <label class="option">
+              <input type="radio" name="projectType" value="Commercial">
+              <span class="option-icon">🏢</span>
+              <strong>Commercial</strong>
+              <small>Commercial property</small>
+            </label>
+
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Property Status</label>
+          <select name="property">
+            <option value="">Select property status</option>
+            <option>Under Construction</option>
+            <option>Ready to Move</option>
+            <option>Renovation</option>
+            <option>Planning Stage</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Preferred Kitchen Layout</label>
+
+          <div class="option-grid">
+
+            <label class="option">
+              <input type="radio" name="layout" value="L-Shaped">
+              <span class="option-icon">◩</span>
+              <strong>L-Shaped</strong>
+              <small>Efficient corner layout</small>
+            </label>
+
+            <label class="option">
+              <input type="radio" name="layout" value="U-Shaped">
+              <span class="option-icon">▣</span>
+              <strong>U-Shaped</strong>
+              <small>Maximum workspace</small>
+            </label>
+
+            <label class="option">
+              <input type="radio" name="layout" value="Straight">
+              <span class="option-icon">▬</span>
+              <strong>Straight Kitchen</strong>
+              <small>Single-wall kitchen</small>
+            </label>
+
+            <label class="option">
+              <input type="radio" name="layout" value="Parallel">
+              <span class="option-icon">▤</span>
+              <strong>Parallel Kitchen</strong>
+              <small>Two opposite counters</small>
+            </label>
+
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Approximate Kitchen Dimensions</label>
+          <input name="kitchenSize" placeholder="e.g. 10 ft × 12 ft">
+        </div>
+
+      </section>
+
+
+      <!-- STEP 3: FINISHES AND ACCESSORIES -->
+      <!-- HARDWARE PREFERENCE PAGE REMOVED -->
+
+      <section class="step" data-step="3">
+
+        <h2>Choose Your Kitchen Style</h2>
+        <p class="step-description">
+          Select the finishes and accessories you would like in your kitchen.
+        </p>
+
+        <div class="field">
+          <span class="field-title">Preferred Finishes</span>
+
+          <div class="option-grid">
+
+            <label class="option">
+              <input type="checkbox" name="finishes" value="Laminate">
+              <span class="option-icon">🪵</span>
+              <strong>Laminate</strong>
+              <small>Durable and versatile</small>
+            </label>
+
+            <label class="option">
+              <input type="checkbox" name="finishes" value="Acrylic">
+              <span class="option-icon">✨</span>
+              <strong>Acrylic</strong>
+              <small>Glossy premium finish</small>
+            </label>
+
+            <label class="option">
+              <input type="checkbox" name="finishes" value="PU">
+              <span class="option-icon">🎨</span>
+              <strong>PU Finish</strong>
+              <small>Smooth painted finish</small>
+            </label>
+
+            <label class="option">
+              <input type="checkbox" name="finishes" value="Lacquered Glass">
+              <span class="option-icon">🪟</span>
+              <strong>Lacquered Glass</strong>
+              <small>Elegant glass appearance</small>
+            </label>
+
+            <label class="option">
+              <input type="checkbox" name="finishes" value="Acrylic Glass">
+              <span class="option-icon">💎</span>
+              <strong>Acrylic Glass</strong>
+              <small>Modern reflective finish</small>
+            </label>
+
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-title">Preferred Kitchen Accessories</span>
+
+          <div class="option-grid">
+
+            <label class="option">
+              <input type="checkbox" name="accessories" value="Pantry Unit">
+              <span class="option-icon">🗄️</span>
+              <strong>Pantry Unit</strong>
+              <small>Organised storage</small>
+            </label>
+
+            <label class="option">
+              <input type="checkbox" name="accessories" value="Magic Corner">
+              <span class="option-icon">↪️</span>
+              <strong>Magic Corner</strong>
+              <small>Corner storage solution</small>
+            </label>
+
+            <label class="option">
+              <input type="checkbox" name="accessories" value="S-Corner">
+              <span class="option-icon">🔄</span>
+              <strong>S-Corner</strong>
+              <small>Smart corner accessibility</small>
+            </label>
+
+            <label class="option">
+              <input type="checkbox" name="accessories" value="Bottle Pullout">
+              <span class="option-icon">🧴</span>
+              <strong>Bottle Pullout</strong>
+              <small>Convenient bottle storage</small>
+            </label>
+
+            <label class="option">
+              <input type="checkbox" name="accessories" value="Cutlery Tray">
+              <span class="option-icon">🍴</span>
+              <strong>Cutlery Tray</strong>
+              <small>Organised drawer storage</small>
+            </label>
+
+            <label class="option">
+              <input type="checkbox" name="accessories" value="Tandem Drawers">
+              <span class="option-icon">📦</span>
+              <strong>Tandem Drawers</strong>
+              <small>Easy-access storage</small>
+            </label>
+
+            <label class="option">
+              <input type="checkbox" name="accessories" value="Tall Unit">
+              <span class="option-icon">🗃️</span>
+              <strong>Tall Unit</strong>
+              <small>Additional vertical storage</small>
+            </label>
+
+            <label class="option">
+              <input type="checkbox" name="accessories" value="Other Accessories">
+              <span class="option-icon">➕</span>
+              <strong>Other</strong>
+              <small>Other kitchen accessories</small>
+            </label>
+
+          </div>
+        </div>
+
+      </section>
+
+
+      <!-- STEP 4: BUDGET AND SUBMISSION -->
+
+      <section class="step" data-step="4">
+
+        <h2>Almost There!</h2>
+        <p class="step-description">
+          Share your budget and project timeline so we can plan the next steps.
+        </p>
+
+        <div class="field">
+          <label>Estimated Budget</label>
+          <select name="budget">
+            <option value="">Select your budget</option>
+            <option>Below ₹2 Lakhs</option>
+            <option>₹2 Lakhs – ₹4 Lakhs</option>
+            <option>₹4 Lakhs – ₹6 Lakhs</option>
+            <option>₹6 Lakhs – ₹10 Lakhs</option>
+            <option>Above ₹10 Lakhs</option>
+            <option>Not Decided Yet</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Expected Project Timeline</label>
+          <select name="timeline">
+            <option value="">Select timeline</option>
+            <option>Immediately</option>
+            <option>Within 15 Days</option>
+            <option>Within 1 Month</option>
+            <option>Within 2–3 Months</option>
+            <option>Within 6 Months</option>
+            <option>Just Exploring</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Preferred Next Step</label>
+          <select name="visit">
+            <option value="">Select preferred next step</option>
+            <option>Visit Showroom</option>
+            <option>Schedule Site Visit</option>
+            <option>Request a Consultation</option>
+            <option>Call Me</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Best Time to Contact You</label>
+          <select name="contactTime">
+            <option value="">Select preferred time</option>
+            <option>Morning (9 AM – 12 PM)</option>
+            <option>Afternoon (12 PM – 4 PM)</option>
+            <option>Evening (4 PM – 7 PM)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Additional Requirements</label>
+          <textarea name="notes" placeholder="Tell us anything else about your dream kitchen..."></textarea>
+        </div>
+
+        <p class="step-description">
+          By submitting this form, you agree to be contacted by Aayom Kitchens
+          regarding your enquiry.
+        </p>
+
+      </section>
+
+    </form>
+
+    <div class="navigation" id="navigation">
+
+      <button
+        type="button"
+        class="btn btn-secondary"
+        id="backBtn"
+        onclick="changeStep(-1)"
+        style="visibility:hidden"
+      >
+        ← Back
+      </button>
+
+      <button
+        type="button"
+        class="btn btn-primary"
+        id="nextBtn"
+        onclick="changeStep(1)"
+      >
+        Continue →
+      </button>
+
+    </div>
+
+    <div id="formMessage" class="message"></div>
+
   </div>
 
-  <main class="layout">
-    <section class="form-card">
-      <form id="enquiryForm">
-        <div class="step active" data-title="CUSTOMER DETAILS">
-          <div class="step-kicker">01 / A little about you</div><h2>Let's get to know you.</h2>
-          <p class="intro">Share your contact and project details so our team can get in touch with you.</p>
-          <div class="fields">
-            <div class="field"><label for="name">Full name <span class="required">*</span></label><input id="name" name="name" required placeholder="Your full name"></div>
-            <div class="field"><label for="phone">Mobile / WhatsApp number <span class="required">*</span></label><input id="phone" name="phone" required inputmode="tel" pattern="[+0-9 ()-]{8,18}" placeholder="+91 98765 43210"></div>
-            <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" placeholder="you@example.com"></div>
-            <div class="field"><label for="projectType">Project type <span class="required">*</span></label><select id="projectType" name="projectType" required><option value="">Select project type</option><option>New Home</option><option>Renovation</option><option>Builder / Developer Project</option><option>Other</option></select></div>
-            <div class="field full"><label for="address">Complete project address <span class="required">*</span></label><textarea id="address" name="address" required placeholder="House / flat number, street, sector, city, PIN code"></textarea></div>
-            <div class="field"><label for="city">Project city</label><input id="city" name="city" placeholder="e.g. Mohali"></div>
-            <div class="field"><label for="property">Property status</label><select id="property" name="property"><option value="">Select status</option><option>Under construction</option><option>Ready to move</option><option>Possession pending</option><option>Existing home / renovation</option></select></div>
-          </div>
-        </div>
 
-        <div class="step" data-title="KITCHEN LAYOUT">
-          <div class="step-kicker">02 / Plan your space</div><h2>Choose your kitchen layout.</h2>
-          <p class="intro">Select the layout you prefer. If you're unsure, choose “Need design guidance” and our team can help after a site discussion.</p>
-          <div class="choice-grid" data-group="layout" data-mode="single">
-            <label class="choice"><input type="radio" name="layout" value="U-Shaped"><span class="tick">✓</span><img src="u-shaped.png?auto=format&fit=crop&w=700&q=80" alt="U shaped kitchen"><div class="choice-body"><div class="choice-name">U-Shaped</div><div class="choice-desc">Three connected sides with generous worktop space.</div></div></label>
-            <label class="choice"><input type="radio" name="layout" value="L-Shaped"><span class="tick">✓</span><img src="l-shaped.png?auto=format&fit=crop&w=700&q=80" alt="L shaped kitchen"><div class="choice-body"><div class="choice-name">L-Shaped</div><div class="choice-desc">Two adjoining sides for an open, flexible plan.</div></div></label>
-            <label class="choice"><input type="radio" name="layout" value="Straight"><span class="tick">✓</span><img src="straight.png?auto=format&fit=crop&w=700&q=80" alt="Straight kitchen"><div class="choice-body"><div class="choice-name">Straight</div><div class="choice-desc">A streamlined single-wall kitchen.</div></div></label>
-            <label class="choice"><input type="radio" name="layout" value="Parallel"><span class="tick">✓</span><img src="parallel.png?auto=format&fit=crop&w=700&q=80" alt="Parallel kitchen"><div class="choice-body"><div class="choice-name">Parallel</div><div class="choice-desc">Two facing counters for an efficient workflow.</div></div></label>
-            <label class="choice"><input type="radio" name="layout" value="Need design guidance"><span class="tick">✓</span><img src="need guidance-1.png?auto=format&fit=crop&w=700&q=80" alt="Kitchen design consultation"><div class="choice-body"><div class="choice-name">Need design guidance</div><div class="choice-desc">Help me decide the best layout for my space.</div></div></label>
-          </div>
-          <div class="field" style="margin-top:20px"><label for="kitchenSize">Approximate kitchen dimensions (optional)</label><input id="kitchenSize" name="kitchenSize" placeholder="e.g. 10 ft × 12 ft"></div>
-        </div>
+  <!-- SUCCESS SCREEN -->
 
-        <div class="step" data-title="FINISH PREFERENCE">
-          <div class="step-kicker">03 / The look & feel</div><h2>Choose your finish preference.</h2>
-          <p class="intro">Select one or more finishes you would like to explore with our design team.</p>
-          <div class="choice-grid" data-group="finishes" data-mode="multi">
-            <label class="choice"><input type="checkbox" name="finishes" value="Laminate"><span class="tick">✓</span><img src="laminate.png?auto=format&fit=crop&w=700&q=80" alt="Laminate finish"><div class="choice-body"><div class="choice-name">Laminate</div><div class="choice-desc">Versatile textures, patterns and matte or gloss looks.</div></div></label>
-            <label class="choice"><input type="checkbox" name="finishes" value="Acrylic"><span class="tick">✓</span><img src="acrylic.png?auto=format&fit=crop&w=700&q=80" alt="Acrylic finish"><div class="choice-body"><div class="choice-name">Acrylic</div><div class="choice-desc">Smooth, reflective and contemporary appearance.</div></div></label>
-            <label class="choice"><input type="checkbox" name="finishes" value="PU Finish"><span class="tick">✓</span><img src="pu-finish.png?auto=format&fit=crop&w=700&q=80" alt="PU finish"><div class="choice-body"><div class="choice-name">PU Finish</div><div class="choice-desc">Painted finish with refined colour options.</div></div></label>
-            <label class="choice"><input type="checkbox" name="finishes" value="Lacquered Glass"><span class="tick">✓</span><img src="lacqured-glass.png?auto=format&fit=crop&w=700&q=80" alt="Lacquered glass finish"><div class="choice-body"><div class="choice-name">Lacquered Glass</div><div class="choice-desc">Sleek glass look with a smooth coloured surface.</div></div></label>
-            <label class="choice"><input type="checkbox" name="finishes" value="Acrylic Glass"><span class="tick">✓</span><img src="Acrylic-glass.png?auto=format&fit=crop&w=700&q=80" alt="Acrylic glass finish"><div class="choice-body"><div class="choice-name">Acrylic Glass</div><div class="choice-desc">Glass-inspired glossy contemporary finish.</div></div></label>
-            <label class="choice"><input type="checkbox" name="finishes" value="Need recommendation"><span class="tick">✓</span><img src="need guidance-2.png?auto=format&fit=crop&w=700&q=80" alt="Finish consultation"><div class="choice-body"><div class="choice-name">Need recommendation</div><div class="choice-desc">Show me samples and help me choose.</div></div></label>
-          </div>
-        </div>
+  <div id="successScreen" class="success" style="display:none">
 
-        <div class="step" data-title="ACCESSORIES">
-          <div class="step-kicker">05 / Make space work smarter</div><h2>Select your accessories.</h2>
-          <p class="intro">Choose the storage accessories you would like to include or discuss. Multiple selections are allowed.</p>
-          <div class="choice-grid compact" data-group="accessories" data-mode="multi">
-            <label class="choice"><input type="checkbox" name="accessories" value="Pantry Unit"><span class="tick">✓</span><img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=700&q=80" alt="Tall pantry pull out"><div class="choice-body"><div class="choice-name">Pantry Unit</div><div class="choice-desc">Tall pull-out storage for provisions.</div></div></label>
-            <label class="choice"><input type="checkbox" name="accessories" value="Magic Corner"><span class="tick">✓</span><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=700&q=80" alt="Magic corner storage"><div class="choice-body"><div class="choice-name">Magic Corner</div><div class="choice-desc">Make hard-to-reach corner space useful.</div></div></label>
-            <label class="choice"><input type="checkbox" name="accessories" value="S-Corner"><span class="tick">✓</span><img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=700&q=80" alt="S corner kitchen storage"><div class="choice-body"><div class="choice-name">S-Corner</div><div class="choice-desc">Corner storage with accessible shelving.</div></div></label>
-            <label class="choice"><input type="checkbox" name="accessories" value="Tandem Drawers"><span class="tick">✓</span><img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=700&q=80" alt="Tandem drawers"><div class="choice-body"><div class="choice-name">Tandem Drawers</div><div class="choice-desc">Smooth, organised drawer storage.</div></div></label>
-            <label class="choice"><input type="checkbox" name="accessories" value="Bottle Pull-out"><span class="tick">✓</span><img src="https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=700&q=80" alt="Bottle pull out"><div class="choice-body"><div class="choice-name">Bottle Pull-out</div><div class="choice-desc">Slim storage for bottles and condiments.</div></div></label>
-            <label class="choice"><input type="checkbox" name="accessories" value="Cutlery Organizer"><span class="tick">✓</span><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=700&q=80" alt="Cutlery organizer"><div class="choice-body"><div class="choice-name">Cutlery Organizer</div><div class="choice-desc">Dedicated compartments for everyday tools.</div></div></label>
-            <label class="choice"><input type="checkbox" name="accessories" value="Carousel Unit"><span class="tick">✓</span><img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=700&q=80" alt="Carousel unit"><div class="choice-body"><div class="choice-name">Carousel Unit</div><div class="choice-desc">Rotating corner storage system.</div></div></label>
-            <label class="choice"><input type="checkbox" name="accessories" value="Under-Sink Organizer"><span class="tick">✓</span><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=700&q=80" alt="Under sink organizer"><div class="choice-body"><div class="choice-name">Under-Sink Organizer</div><div class="choice-desc">Organised storage below the sink.</div></div></label>
-            <label class="choice"><input type="checkbox" name="accessories" value="Waste Bin"><span class="tick">✓</span><img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=700&q=80" alt="Built in waste bin"><div class="choice-body"><div class="choice-name">Built-in Waste Bin</div><div class="choice-desc">Concealed waste segregation solution.</div></div></label>
-            <label class="choice"><input type="checkbox" name="accessories" value="Dish Rack / Plate Basket"><span class="tick">✓</span><img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=700&q=80" alt="Dish rack"><div class="choice-body"><div class="choice-name">Dish Rack / Plate Basket</div><div class="choice-desc">Convenient drying and plate storage.</div></div></label>
-            <label class="choice"><input type="checkbox" name="accessories" value="Appliance Garage"><span class="tick">✓</span><img src="https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=700&q=80" alt="Appliance garage"><div class="choice-body"><div class="choice-name">Appliance Garage</div><div class="choice-desc">Keep small appliances neatly tucked away.</div></div></label>
-            <label class="choice"><input type="checkbox" name="accessories" value="Other accessories / Discuss"><span class="tick">✓</span><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=700&q=80" alt="Kitchen accessories consultation"><div class="choice-body"><div class="choice-name">Other / Discuss</div><div class="choice-desc">I have other requirements to discuss.</div></div></label>
-          </div>
-        </div>
+    <div class="success-icon">✓</div>
 
-        <div class="step" data-title="PROJECT DETAILS">
-          <div class="step-kicker">06 / Almost there</div><h2>Tell us about your project.</h2>
-          <p class="intro">A few final details will help our team prepare for a more meaningful conversation.</p>
-          <div class="fields">
-            <div class="field"><label for="budget">Approximate budget</label><select id="budget" name="budget"><option value="">Select budget range</option><option>Below ₹2 lakh</option><option>₹2 lakh – ₹4 lakh</option><option>₹4 lakh – ₹6 lakh</option><option>₹6 lakh – ₹10 lakh</option><option>₹10 lakh – ₹15 lakh</option><option>Above ₹15 lakh</option><option>Need guidance</option></select></div>
-            <div class="field"><label for="timeline">Expected project timeline</label><select id="timeline" name="timeline"><option value="">Select timeline</option><option>Immediately</option><option>Within 1 month</option><option>1–3 months</option><option>3–6 months</option><option>More than 6 months</option><option>Just exploring</option></select></div>
-            <div class="field"><label for="visit">Preferred next step</label><select id="visit" name="visit"><option value="">Select preference</option><option>Visit Aayom Kitchens showroom</option><option>Request a site visit</option><option>Request a call</option><option>WhatsApp discussion</option></select></div>
-            <div class="field"><label for="contactTime">Best time to contact</label><select id="contactTime" name="contactTime"><option value="">Select time</option><option>10 AM – 1 PM</option><option>1 PM – 4 PM</option><option>4 PM – 7 PM</option><option>Any time</option></select></div>
-            <div class="field full"><label for="photos">Upload site / inspiration photos (optional)</label><div class="upload"><input id="photos" name="photos" type="file" accept="image/*" multiple><div class="hint">You can select multiple images. Files are not uploaded by this demo form unless you configure a storage service.</div><div class="file-list" id="fileList">No files selected</div></div></div>
-            <div class="field full"><label for="notes">Additional requirements</label><textarea id="notes" name="notes" placeholder="Appliances, chimney, hob, sink, tall units, preferred colours, special requirements..."></textarea></div>
-            <div class="field full"><label style="display:flex;align-items:flex-start;gap:9px;font-weight:500;line-height:1.5"><input type="checkbox" id="consent" required style="width:auto;margin-top:2px"> I agree that Aayom Kitchens may contact me regarding this enquiry. <span class="required">*</span></label></div>
-          </div>
-        </div>
+    <h2>Thank You!</h2>
 
-        <div class="step" data-title="REVIEW & SUBMIT">
-          <div class="step-kicker">Review / Submit</div><h2>Review your enquiry.</h2>
-          <p class="intro">Please check your selections before submitting your requirements to Aayom Kitchens.</p>
-          <div class="summary" id="summary"></div>
-          <p class="hint" style="margin-top:14px">By submitting, you confirm that the details shared are correct. Our team will contact you to discuss your project.</p>
-        </div>
+    <p>
+      Your kitchen enquiry has been received.
+      Our Aayom Kitchens team will contact you shortly.
+    </p>
 
-        <div class="actions" id="formActions">
-          <button type="button" class="btn btn-secondary" id="prevBtn" disabled>← Back</button>
-          <button type="button" class="btn btn-primary" id="nextBtn">Continue →</button>
-          <button type="submit" class="btn btn-primary" id="submitBtn" hidden>Submit Enquiry</button>
-        </div>
-      </form>
-      <div class="success" id="successPanel">
-        <div class="success-mark">✓</div><div class="step-kicker">Enquiry received</div>
-        <h2>Thank you for choosing Aayom.</h2>
-        <p>Your enquiry has been submitted successfully.<br>Our team will connect with you soon.</p>
-        <p>Enquiry reference: <span class="ref" id="reference"></span></p>
-        <button class="btn btn-secondary" onclick="window.location.reload()">Submit another enquiry</button>
-      </div>
-    </section>
+    <p id="referenceNumber"></p>
 
-    <aside class="side-card">
-      <div class="eyebrow">Aayom Kitchens</div><h3>Designed around you.</h3>
-      <p>Every home is different. Your selections help our team understand your style, needs and priorities before the first conversation.</p>
-      <ul class="side-list">
-        <li><span class="num">01</span><span>Your details</span></li><li><span class="num">02</span><span>Kitchen layout</span></li><li><span class="num">03</span><span>Finish preference</span></li><li><span class="num">04</span><span>Hardware brand</span></li><li><span class="num">05</span><span>Accessories</span></li><li><span class="num">06</span><span>Project details</span></li>
-      </ul>
-      <p class="privacy">Your information will be used by Aayom Kitchens to respond to your enquiry. Do not submit sensitive personal information.</p>
-    </aside>
-  </main>
-  <footer>© <span id="year"></span> AAYOM KITCHENS · KITCHENS & WARDROBES</footer>
+  </div>
+
 </div>
-<div class="toast" id="toast"></div>
+</div>
+
+<footer>
+  © <span id="year"></span> Aayom Kitchens. All Rights Reserved.
+  <br><br>
+  Designed for better living.
+</footer>
+
 
 <script>
-/* =========================================================
-   SETUP: Paste your deployed Google Apps Script Web App URL
-   below. Leave blank while testing locally.
-   ========================================================= */
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx0Yk0pr-DLK6JlWMMCG2CA6Z7H-MUbB_KHVAGygAjbafjZ7GnbLpmNuVSxrQAzeSeu/exec"; // e.g. https://script.google.com/macros/s/XXXXX/exec
 
-const steps = [...document.querySelectorAll(".step")];
-let current = 0;
-const form = document.getElementById("enquiryForm");
-const nextBtn = document.getElementById("nextBtn");
-const prevBtn = document.getElementById("prevBtn");
-const submitBtn = document.getElementById("submitBtn");
+/************************************************************
+ * AAYOM KITCHENS — CUSTOMER FORM
+ ************************************************************/
 
-document.getElementById("year").textContent = new Date().getFullYear();
+const GOOGLE_SCRIPT_URL =
+"https://script.google.com/macros/s/AKfycbwtWoUciy-AWOBSL5UwC_XwvEbx0WVX-ZZ-9ObrFqrEHmZmPtFGB7M0n29V7EaHK8jE/exec";
 
-function showToast(message){
-  const toast=document.getElementById("toast");toast.textContent=message;toast.classList.add("show");
-  setTimeout(()=>toast.classList.remove("show"),2600);
-}
-function selectedValues(name){
-  return [...form.querySelectorAll(`[name="${name}"]:checked`)].map(el=>el.value);
-}
-function valueOf(name){return (form.elements[name]?.value||"").trim()||"Not specified";}
-function updateStep(){
-  steps.forEach((s,i)=>s.classList.toggle("active",i===current));
-  const pct=Math.round(((current+1)/steps.length)*100);
-  document.getElementById("progressBar").style.width=pct+"%";
-  document.getElementById("progressPct").textContent=pct+"% COMPLETE";
-  document.getElementById("progressLabel").textContent=`STEP ${current+1} OF ${steps.length} · ${steps[current].dataset.title}`;
-  prevBtn.disabled=current===0;
-  nextBtn.hidden=current===steps.length-1;
-  submitBtn.hidden=current!==steps.length-1;
-  if(current===steps.length-1) buildSummary();
-  document.querySelector(".form-card").scrollIntoView({behavior:"smooth",block:"start"});
-}
-function validateCurrent(){
-  const required=[...steps[current].querySelectorAll("[required]")];
-  for(const field of required){
-    if(field.type==="checkbox"&&!field.checked){field.focus();showToast("Please accept the contact consent to continue.");return false;}
-    if(!field.checkValidity()){field.reportValidity();return false;}
-  }
-  if(current===1&&!selectedValues("layout").length){showToast("Please select a kitchen layout.");return false;}
-  return true;
-}
-nextBtn.addEventListener("click",()=>{if(!validateCurrent())return;current=Math.min(current+1,steps.length-1);updateStep();});
-prevBtn.addEventListener("click",()=>{current=Math.max(current-1,0);updateStep();});
+let currentStep = 1;
+const totalSteps = 4;
 
-document.querySelectorAll(".choice").forEach(card=>{
-  const input=card.querySelector("input");
-  input.addEventListener("change",()=>{
-    if(input.type==="radio"){
-      document.querySelectorAll(`input[name="${input.name}"]`).forEach(el=>el.closest(".choice").classList.toggle("selected",el.checked));
-    }else card.classList.toggle("selected",input.checked);
-  });
-});
+document.getElementById("year").textContent =
+new Date().getFullYear();
 
-document.getElementById("photos").addEventListener("change",e=>{
-  const files=[...e.target.files];
-  document.getElementById("fileList").textContent=files.length?files.map(f=>f.name).join(", "):"No files selected";
-});
 
-function buildSummary(){
-  const rows=[
-    ["Name",valueOf("name")],["Mobile",valueOf("phone")],["Email",valueOf("email")],
-    ["Project address",valueOf("address")],["Project type",valueOf("projectType")],
-    ["Kitchen layout",selectedValues("layout").join(", ")||"Not selected"],
-    ["Kitchen size",valueOf("kitchenSize")],["Finishes",selectedValues("finishes").join(", ")||"Not selected"],
-    ["Hardware",selectedValues("hardware").join(", ")||"Not selected"],
-    ["Accessories",selectedValues("accessories").join(", ")||"Not selected"],
-    ["Budget",valueOf("budget")],["Timeline",valueOf("timeline")],["Next step",valueOf("visit")],
-    ["Additional requirements",valueOf("notes")]
-  ];
-  document.getElementById("summary").innerHTML=rows.map(([k,v])=>`<div class="summary-row"><b>${escapeHTML(k)}</b><span>${escapeHTML(v)}</span></div>`).join("");
-}
-function escapeHTML(str){return String(str).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function collectData(){
-  return {
-    reference:"AYK-"+Date.now().toString().slice(-8),
-    submittedAt:new Date().toISOString(),
-    name:valueOf("name"),phone:valueOf("phone"),email:valueOf("email"),
-    projectType:valueOf("projectType"),address:valueOf("address"),city:valueOf("city"),
-    property:valueOf("property"),layout:selectedValues("layout").join(", "),
-    kitchenSize:valueOf("kitchenSize"),finishes:selectedValues("finishes").join(", "),
-    hardware:selectedValues("hardware").join(", "),accessories:selectedValues("accessories").join(", "),
-    budget:valueOf("budget"),timeline:valueOf("timeline"),visit:valueOf("visit"),
-    contactTime:valueOf("contactTime"),notes:valueOf("notes"),
-    uploadedFileNames:[...document.getElementById("photos").files].map(f=>f.name).join(", "),
-    status:"New Enquiry"
-  };
-}
-form.addEventListener("submit",async e=>{
-  e.preventDefault();
-  if(!validateCurrent())return;
-  submitBtn.disabled=true;submitBtn.textContent="Submitting...";
-  const data=collectData();
-  try{
-    if(GOOGLE_SCRIPT_URL){
-      // Apps Script accepts this as a simple POST. Do not add custom headers.
-      await fetch(GOOGLE_SCRIPT_URL,{method:"POST",mode:"no-cors",body:JSON.stringify(data)});
-    }else{
-      // Demo mode: submission is only confirmed in this browser, not stored.
-      console.log("Aayom enquiry demo submission:",data);
+/* OPTION SELECTION STYLING */
+
+document.querySelectorAll(".option input").forEach(input => {
+
+  input.addEventListener("change", () => {
+
+    const name = input.name;
+
+    if (input.type === "radio") {
+
+      document.querySelectorAll(
+        'input[name="' + name + '"]'
+      ).forEach(radio => {
+        radio.closest(".option").classList.toggle(
+          "selected",
+          radio.checked
+        );
+      });
+
+    } else {
+
+      input.closest(".option").classList.toggle(
+        "selected",
+        input.checked
+      );
+
     }
-    document.getElementById("reference").textContent=data.reference;
-    form.style.display="none";
-    document.getElementById("successPanel").classList.add("show");
-    document.querySelector(".progress-wrap").style.display="none";
-    showToast(GOOGLE_SCRIPT_URL?"Enquiry submitted.":"Demo only — connect the sheet before publishing.");
-  }catch(err){
-    console.error(err);showToast("Submission failed. Please try again or contact our team.");
-    submitBtn.disabled=false;submitBtn.textContent="Submit Enquiry";
-  }
+
+  });
+
 });
-updateStep();
+
+
+/* SHOW CURRENT STEP */
+
+function showStep(step) {
+
+  document.querySelectorAll(".step").forEach(section => {
+
+    section.classList.remove("active");
+
+    if (Number(section.dataset.step) === step) {
+      section.classList.add("active");
+    }
+
+  });
+
+  currentStep = step;
+
+  const percent = (step / totalSteps) * 100;
+
+  document.getElementById("progressBar").style.width =
+    percent + "%";
+
+  document.getElementById("stepLabel").textContent =
+    "Step " + step + " of " + totalSteps;
+
+  document.getElementById("progressPercent").textContent =
+    Math.round(percent) + "% completed";
+
+  document.getElementById("backBtn").style.visibility =
+    step === 1 ? "hidden" : "visible";
+
+  document.getElementById("nextBtn").textContent =
+    step === totalSteps ? "Submit Enquiry →" : "Continue →";
+
+  document.getElementById("formMessage").textContent = "";
+
+}
+
+
+/* VALIDATE CURRENT STEP */
+
+function validateStep() {
+
+  const section = document.querySelector(
+    '.step[data-step="' + currentStep + '"]'
+  );
+
+  const requiredFields = section.querySelectorAll("[required]");
+
+  for (const field of requiredFields) {
+
+    if (!field.checkValidity()) {
+
+      field.reportValidity();
+      return false;
+
+    }
+
+  }
+
+  return true;
+
+}
+
+
+/* NEXT AND BACK BUTTONS */
+
+function changeStep(direction) {
+
+  if (direction === 1 && !validateStep()) {
+    return;
+  }
+
+  const next = currentStep + direction;
+
+  if (next < 1 || next > totalSteps) {
+    return;
+  }
+
+  showStep(next);
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
+}
+
+
+/* COLLECT CHECKBOX VALUES */
+
+function getCheckedValues(name) {
+
+  return Array.from(
+    document.querySelectorAll(
+      'input[name="' + name + '"]:checked'
+    )
+  ).map(input => input.value).join(", ");
+
+}
+
+
+/* SUBMIT CUSTOMER ENQUIRY */
+
+async function submitEnquiry() {
+
+  const form = document.getElementById("enquiryForm");
+
+  const formData = new FormData(form);
+
+  const data = {
+
+    name: formData.get("name") || "",
+    phone: formData.get("phone") || "",
+    email: formData.get("email") || "",
+
+    address: formData.get("address") || "",
+    city: formData.get("city") || "",
+
+    projectType: formData.get("projectType") || "",
+    property: formData.get("property") || "",
+
+    layout: formData.get("layout") || "",
+    kitchenSize: formData.get("kitchenSize") || "",
+
+    finishes: getCheckedValues("finishes"),
+
+    // No hardware preference field in this form.
+    hardware: "",
+
+    accessories: getCheckedValues("accessories"),
+
+    budget: formData.get("budget") || "",
+    timeline: formData.get("timeline") || "",
+
+    visit: formData.get("visit") || "",
+    contactTime: formData.get("contactTime") || "",
+
+    notes: formData.get("notes") || "",
+    uploadedFileNames: ""
+
+  };
+
+  const button = document.getElementById("nextBtn");
+  const message = document.getElementById("formMessage");
+
+  button.disabled = true;
+  button.textContent = "Submitting...";
+
+  message.textContent = "";
+
+  try {
+
+    /*
+      text/plain with no-cors avoids a JSON CORS preflight.
+      The browser cannot read the Apps Script response in this mode.
+      A resolved fetch means the request was sent, not that the
+      spreadsheet write was independently confirmed.
+    */
+
+    await fetch(GOOGLE_SCRIPT_URL, {
+
+      method: "POST",
+      mode: "no-cors",
+
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
+
+      body: JSON.stringify(data)
+
+    });
+
+    document.getElementById("formContent").style.display = "none";
+    document.getElementById("successScreen").style.display = "block";
+
+    document.getElementById("referenceNumber").textContent =
+      "Thank you, " + data.name + ".";
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+
+  } catch (error) {
+
+    console.error(error);
+
+    message.textContent =
+      "Unable to send your enquiry. Please check your internet connection and try again.";
+
+    button.disabled = false;
+    button.textContent = "Submit Enquiry →";
+
+  }
+
+}
+
+
+/* FINAL STEP SUBMISSION */
+
+document.getElementById("nextBtn").addEventListener("click", function(event) {
+
+  if (currentStep === totalSteps) {
+
+    event.preventDefault();
+
+    if (!validateStep()) {
+      return;
+    }
+
+    submitEnquiry();
+
+  }
+
+});
+
 </script>
+
 </body>
 </html>
